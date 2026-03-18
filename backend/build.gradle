@@ -7,7 +7,7 @@ plugins {
 group = 'com.techevent'
 version = '0.0.1-SNAPSHOT'
 java {
-    sourceCompatibility = '24'
+    sourceCompatibility = '21'
 }
 
 configurations {
