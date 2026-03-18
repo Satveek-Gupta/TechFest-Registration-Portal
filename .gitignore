@@ -1,0 +1,28 @@
+# Java / Gradle / Backend Ignored Files
+backend/build/
+backend/.gradle/
+backend/gradle/
+backend/gradlew
+backend/gradlew.bat
+backend/out/
+
+# Protect Production Database Credentials
+backend/src/main/resources/application.properties
+
+# Node / Next.js / Frontend Ignored Files
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# IDEs and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+*.log
