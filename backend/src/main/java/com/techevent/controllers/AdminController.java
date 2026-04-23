@@ -28,6 +28,41 @@ public class AdminController {
     private final EventRepository eventRepository;
     private final EventParticipationRepository participationRepository;
 
+    private final com.techevent.services.AdminDashboardService adminDashboardService;
+
+    @GetMapping("/participants")
+    public ResponseEntity<?> getParticipants(
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) Long eventId,
+            @RequestParam(required = false) com.techevent.models.ParticipationStatus status,
+            @org.springframework.data.web.PageableDefault(size = 20) org.springframework.data.domain.Pageable pageable) {
+        return ResponseEntity.ok(adminDashboardService.getParticipants(name, eventId, status, pageable));
+    }
+
+    @GetMapping("/participants/{id}")
+    public ResponseEntity<?> getParticipantDetail(@PathVariable Long id) {
+        try {
+            return ResponseEntity.ok(adminDashboardService.getParticipantDetail(id));
+        } catch (Exception e) {
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @GetMapping("/events/{eventId}/participants")
+    public ResponseEntity<?> getEventParticipants(@PathVariable Long eventId) {
+        return ResponseEntity.ok(adminDashboardService.getEventParticipants(eventId));
+    }
+
+    @PutMapping("/progress/update")
+    public ResponseEntity<?> updateProgress(@RequestBody com.techevent.dto.ProgressUpdateDTO update) {
+        try {
+            adminDashboardService.updateProgress(update);
+            return ResponseEntity.ok(Map.of("message", "Progress updated successfully"));
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        }
+    }
+
     @PostMapping("/import")
     @Transactional
     public ResponseEntity<?> importCsv(@RequestParam("file") MultipartFile file) {

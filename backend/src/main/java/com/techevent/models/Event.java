@@ -39,6 +39,12 @@ public class Event {
     @Column(name = "max_xp", columnDefinition = "INT DEFAULT 100")
     private Integer maxXp = 100;
     
+    @Column(name = "start_time")
+    private LocalDateTime startTime;
+    
+    @Column(name = "end_time")
+    private LocalDateTime endTime;
+
     @Enumerated(EnumType.STRING)
     private EventStatus status;
 }

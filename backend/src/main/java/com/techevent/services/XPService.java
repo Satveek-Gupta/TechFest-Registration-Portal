@@ -64,4 +64,18 @@ public class XPService {
         
         return savedResult;
     }
+
+    @Transactional
+    public void recalculateTotalXP(Long registrantId) {
+        Registrant registrant = registrantRepository.findById(registrantId)
+                .orElseThrow(() -> new RuntimeException("Registrant not found"));
+        
+        int totalXp = participationRepository.findByRegistrantId(registrantId).stream()
+                .filter(p -> p.getResult() != null)
+                .mapToInt(p -> p.getResult().getXpAwarded())
+                .sum();
+        
+        registrant.setXpPoints(totalXp);
+        registrantRepository.save(registrant);
+    }
 }

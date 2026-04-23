@@ -12,6 +12,21 @@ public interface RegistrantRepository extends JpaRepository<Registrant, Long> {
     Optional<Registrant> findByEmail(String email);
     Optional<Registrant> findByStellarId(String stellarId);
     
-    // Custom query to find top 50 by XP points
+    @org.springframework.data.jpa.repository.Query("SELECT DISTINCT r FROM Registrant r " +
+           "LEFT JOIN r.eventParticipations ep " +
+           "WHERE (:name IS NULL OR LOWER(r.name) LIKE LOWER(CONCAT('%', :name, '%'))) " +
+           "AND (:eventId IS NULL OR ep.event.id = :eventId) " +
+           "AND (:status IS NULL OR ep.status = :status)")
+    org.springframework.data.domain.Page<Registrant> findWithFilters(
+            @org.springframework.data.repository.query.Param("name") String name,
+            @org.springframework.data.repository.query.Param("eventId") Long eventId,
+            @org.springframework.data.repository.query.Param("status") com.techevent.models.ParticipationStatus status,
+            org.springframework.data.domain.Pageable pageable);
+
     java.util.List<Registrant> findTop50ByOrderByXpPointsDesc();
+
+    @org.springframework.data.jpa.repository.Query("SELECT r FROM Registrant r " +
+           "JOIN r.eventParticipations ep " +
+           "WHERE ep.event.id = :eventId")
+    java.util.List<Registrant> findByEventId(@org.springframework.data.repository.query.Param("eventId") Long eventId);
 }

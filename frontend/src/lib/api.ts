@@ -15,6 +15,7 @@ export const TechEventApi = {
 
   // Events
   getAllEvents: () => api.get('/events'),
+  getEventById: (id: number | string) => api.get(`/events/${id}`),
   createEvent: (data: { slug: string; name: string; description: string; type: string; maxParticipants: number; maxXp: number }) =>
     api.post('/events', data),
   registerForEvent: (eventId: number | string, data: { registrantId?: number; teamId?: number }) =>
@@ -28,6 +29,14 @@ export const TechEventApi = {
     api.post('/results', data),
   updateEventStatus: (participationId: number, status: string) =>
     api.patch(`/events/participations/${participationId}/status`, { status }),
+  // Admin/Dashboard
+  getParticipants: (params: { page?: number; size?: number; name?: string; eventId?: number | string; status?: string }) =>
+    api.get('/admin/participants', { params }),
+  getParticipantDetail: (id: number | string) => api.get(`/admin/participants/${id}`),
+  getEventParticipants: (eventId: number | string) => api.get(`/admin/events/${eventId}/participants`),
+  updateProgress: (data: { registrantId: number; eventId: number; status: string; position?: number; score?: number; notes?: string }) =>
+    api.put('/admin/progress/update', data),
+
   importCsv: (formData: FormData) =>
     api.post('/admin/import', formData, {
       headers: {
